@@ -56,7 +56,7 @@ async function run() {
       flag: 'wx',
     });
     console.log(
-      'Prepared Customer and confirmed Merchant. Open tmp/p10/private/p11-review.json locally.',
+      'Prepared Customer and confirmed Merchant. Open tmp/p10/private/p11-review.json in the backend folder.',
     );
   } finally {
     await browser.close();

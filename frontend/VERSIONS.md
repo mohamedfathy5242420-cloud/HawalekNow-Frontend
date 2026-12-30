@@ -58,8 +58,8 @@
 الملتصقة في أسماء المواقع الواردة من API فقط. المصدر
 [Open Admin Data — Egypt](https://github.com/open-admin-data/egypt-administrative-divisions/tree/76b47b22872288c0d8b0c757975980e6986945e8)
 حقوقه © 2026 jakkrapongt بموجب [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-التغيير مسافات فقط. راجع [النسبة والبصمات](../backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/SOURCE.md)
-و[الترخيص](../backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/LICENSE.txt).
+التغيير مسافات فقط. راجع [النسبة والبصمات](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/SOURCE.md)
+و[الترخيص](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/LICENSE.txt).
 
 قواميس JSON محلية typed مع Signal داخل خدمة Angular لكل تطبيق. لا طلب ملف لغة
 أثناء الإماهة، ويقرأ PrimeNG نفس العبارات. يكفي ذلك لعدد الرسائل الحالي من دون

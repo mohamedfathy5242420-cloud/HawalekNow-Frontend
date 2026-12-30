@@ -13,7 +13,7 @@ UserJourneyStatus: Pending
 
 البداية تتطلب P12 معتمدة ومغلقة وتسليمها Ready وإذن هذه المرحلة. تنفيذ الخطوات داخل المرحلة بالتتابع بعد نجاح V1–V3
 المطلوبة، وتجربتك تُجمع في نهاية المرحلة وفق [قواعد الخطة](../ROADMAP.md).
-خطة الخطوة تُكتب بالتفصيل عند بدئها من [القالب الأصلي](../../templates/STEP_TEMPLATE.md)؛
+خطة الخطوة تُكتب بالتفصيل عند بدئها من [القالب الأصلي](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/planning/templates/STEP_TEMPLATE.md)؛
 هذه جداول تخطيط وليست سجلات تنفيذ أو دليل Passed.
 
 ## الخطوات والمخرجات
@@ -95,6 +95,6 @@ npm --prefix frontend run e2e -- --grep @p13
 
 ## مراجع Backend
 
-- [MERCHANT_OPERATIONS.md](../../../backend/MERCHANT_OPERATIONS.md)
-- [REFERENCE_DATA_OPERATIONS.md](../../../backend/REFERENCE_DATA_OPERATIONS.md)
-- [IDENTITY_OPERATIONS.md](../../../backend/IDENTITY_OPERATIONS.md)
+- [MERCHANT_OPERATIONS.md](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/MERCHANT_OPERATIONS.md)
+- [REFERENCE_DATA_OPERATIONS.md](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/REFERENCE_DATA_OPERATIONS.md)
+- [IDENTITY_OPERATIONS.md](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/IDENTITY_OPERATIONS.md)

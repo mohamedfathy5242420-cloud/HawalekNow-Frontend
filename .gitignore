@@ -1,0 +1,35 @@
+# Angular / Node generated outputs; lockfiles remain tracked
+node_modules/
+.angular/
+dist/
+out-tsc/
+.npm/
+.cache/
+
+# Backend checkout used by CI
+/HawalekNow/
+
+# Local IDE and assistant settings
+.idea/
+.vscode/
+.codex/
+.agents/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Temporary files and generated diagnostics
+*.log
+*.tmp
+*.bak
+*.swp
+/tmp/

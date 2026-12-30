@@ -13,11 +13,11 @@ ProductionReady: NotGranted
 إرسال المستخدم [رسالة P10](P10_AGENT_PROMPT.md) للـagent هو إذن تنفيذ P10 فقط.
 
 المراجع: [خريطة الشاشات](../../docs/frontend/SCREEN_MAP.md)،
-[Backend الحالية](../../docs/CURRENT_STATE.md)،
-[تسليم الواجهة السابق](../phase-09/handoffs/S07-to-Frontend.md)،
-[Git workflow](../../docs/GIT_WORKFLOW.md)،
-[AGENTS](../../AGENTS.md)،
-[تنظيم الكود](../../backend/CODE_ORGANIZATION.md).
+[Backend الحالية](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/docs/CURRENT_STATE.md)،
+[تسليم الواجهة السابق](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/planning/phase-09/handoffs/S07-to-Frontend.md)،
+[Git workflow](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/docs/GIT_WORKFLOW.md)،
+[AGENTS](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/AGENTS.md)،
+[تنظيم الكود](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/CODE_ORGANIZATION.md).
 
 ## المراحل والخطوات
 
@@ -73,7 +73,7 @@ scaffold، مع روابط لغة واضحة تحت /ar و/en وredirect من / 
 
 - فرع codex/ وDraft PR واحدة لكل مرحلة، مع أسماء تصف التغيير، وخطواتها بالتتابع.
 - كل خطوة لها هدف وScope ومخرجات وV1–V4 وأوامر وDoD وسجل فشل وإصلاح وHandoff.
-  يستخدم [STEP_TEMPLATE](../templates/STEP_TEMPLATE.md) عند بدئها.
+  يستخدم [STEP_TEMPLATE](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/planning/templates/STEP_TEMPLATE.md) عند بدئها.
 - V1 Static: Build/Types/Lint/Format/Audit/توثيق. V2 Automated: سلوك مكونات وخدمات
   وقواعد الواجهة. V3 Integration: متصفح وAPI وخدمات اختبار حقيقية. V4 Manual
   Business: تجربتك الشخصية من الموقع، بالنصوص والخطوات والنتائج الموثقة.

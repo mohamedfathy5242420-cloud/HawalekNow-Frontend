@@ -1,7 +1,7 @@
 name: Angular frontend and account journeys
 on:
   push:
-    branches: [main, codex/p10-establish-angular-foundation, codex/p11-integrate-angular-account-journeys]
+    branches: [main]
   pull_request:
     branches: [main]
 permissions:
@@ -21,10 +21,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check out the backend that serves the real API
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mohamedfathy5242420-cloud/HawalekNow
+          ref: main
+          path: HawalekNow
+          persist-credentials: false
       - name: Scope SDK and browser downloads to the runner
         run: |
           echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/dotnet" >> "$GITHUB_ENV"
-          echo "PLAYWRIGHT_BROWSERS_PATH=$GITHUB_WORKSPACE/tmp/p10/browsers" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_BROWSERS_PATH=$GITHUB_WORKSPACE/HawalekNow/tmp/p10/browsers" >> "$GITHUB_ENV"
+          echo "HAWALEKNOW_BACKEND=$GITHUB_WORKSPACE/HawalekNow" >> "$GITHUB_ENV"
+          git -C HawalekNow rev-parse HEAD
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: frontend/.node-version
@@ -46,11 +55,12 @@ jobs:
         with:
           dotnet-version: '10.0.405'
       - name: Build the real API and prepare isolated Firefox
+        working-directory: HawalekNow
         run: |
           dotnet tool restore
           dotnet restore backend/HawalekNow.slnx --locked-mode
           dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1
-          frontend/node_modules/.bin/playwright install --with-deps firefox
+          ../frontend/node_modules/.bin/playwright install --with-deps firefox
       - name: Exercise real SQL Full Text, Mailpit, HTTPS, SSR and browser journeys
         shell: pwsh
         run: |

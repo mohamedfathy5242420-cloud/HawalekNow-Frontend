@@ -18,7 +18,7 @@ UserJourneyStatus: Passed
 
 البداية تتطلب Backend P09 المقبولة وتسليم الواجهة، واعتماد UI. تنفيذ الخطوات داخل المرحلة بالتتابع بعد نجاح V1–V3
 المطلوبة، وتجربتك تُجمع في نهاية المرحلة وفق [قواعد الخطة](../ROADMAP.md).
-خطة الخطوة تُكتب بالتفصيل عند بدئها من [القالب الأصلي](../../templates/STEP_TEMPLATE.md)؛
+خطة الخطوة تُكتب بالتفصيل عند بدئها من [القالب الأصلي](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/planning/templates/STEP_TEMPLATE.md)؛
 هذه جداول التخطيط. سجل التنفيذ والأدلة في [مراجعة المرحلة](PHASE_REVIEW.md)
 و[تقرير التسليم](DELIVERY_REPORT.md).
 
@@ -102,8 +102,8 @@ npm --prefix frontend run e2e -- --grep '@p10'
 
 ## مراجع Backend
 
-- [IDENTITY_OPERATIONS.md](../../../backend/IDENTITY_OPERATIONS.md)
-- [REFERENCE_DATA_OPERATIONS.md](../../../backend/REFERENCE_DATA_OPERATIONS.md)
-- [P09_OPERATIONS.md](../../../backend/P09_OPERATIONS.md)
+- [IDENTITY_OPERATIONS.md](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/IDENTITY_OPERATIONS.md)
+- [REFERENCE_DATA_OPERATIONS.md](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/REFERENCE_DATA_OPERATIONS.md)
+- [P09_OPERATIONS.md](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/P09_OPERATIONS.md)
 
 نجح الدمج والتحقق على main وأصبح تسليم P11 جاهزًا وفق [الإيصال](MERGE_RECEIPT.md).

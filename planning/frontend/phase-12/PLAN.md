@@ -13,7 +13,7 @@ UserJourneyStatus: Pending
 
 البداية تتطلب P11 معتمدة ومغلقة وتسليمها Ready وإذن هذه المرحلة. تنفيذ الخطوات داخل المرحلة بالتتابع بعد نجاح V1–V3
 المطلوبة، وتجربتك تُجمع في نهاية المرحلة وفق [قواعد الخطة](../ROADMAP.md).
-خطة الخطوة تُكتب بالتفصيل عند بدئها من [القالب الأصلي](../../templates/STEP_TEMPLATE.md)؛
+خطة الخطوة تُكتب بالتفصيل عند بدئها من [القالب الأصلي](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/planning/templates/STEP_TEMPLATE.md)؛
 هذه جداول تخطيط وليست سجلات تنفيذ أو دليل Passed.
 
 ## الخطوات والمخرجات
@@ -96,7 +96,7 @@ npm --prefix frontend run e2e -- --grep @p12
 
 ## مراجع Backend
 
-- [SEARCH_OPERATIONS.md](../../../backend/SEARCH_OPERATIONS.md)
-- [PRODUCT_OPERATIONS.md](../../../backend/PRODUCT_OPERATIONS.md)
-- [MERCHANT_OPERATIONS.md](../../../backend/MERCHANT_OPERATIONS.md)
-- [P08_OPERATIONS.md](../../../backend/P08_OPERATIONS.md)
+- [SEARCH_OPERATIONS.md](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/SEARCH_OPERATIONS.md)
+- [PRODUCT_OPERATIONS.md](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/PRODUCT_OPERATIONS.md)
+- [MERCHANT_OPERATIONS.md](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/MERCHANT_OPERATIONS.md)
+- [P08_OPERATIONS.md](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/P08_OPERATIONS.md)

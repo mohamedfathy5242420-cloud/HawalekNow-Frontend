@@ -12,8 +12,8 @@
 - بدأ تنفيذ P10 وحدها. تتابع [الحالة](../../planning/frontend/CURRENT_STATE.md) التحقق والمراجعة.
 - التنفيذ المقترح: كل رحلة تشمل واجهتها وربطها بالـAPI وتجربتها قبل التالية.
 
-حالة Backend المقبولة محفوظة في [الحالة](../CURRENT_STATE.md) و
-[حزمة التسليم](../../planning/phase-09/BACKEND_HANDOVER.md).
+حالة Backend المقبولة محفوظة في [الحالة](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/docs/CURRENT_STATE.md) و
+[حزمة التسليم](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/planning/phase-09/BACKEND_HANDOVER.md).
 المسارات في جداول الشاشات مقترحات للـAngular Router وليست مسارات API جديدة.
 
 ## مرجع التصميم
@@ -47,10 +47,10 @@ PrimeNG توفر عناصر النماذج والجداول والنوافذ و�
 | تفاصيل الفرع أو نقطة الاستلام | داخل المتجر أو المنتج | العنوان والمواعيد وحالة الفتح والتواصل؛ Merchants |
 | الشروط والخصوصية | `/terms` و`/privacy` | صفحات نصية؛ النصوص المعتمدة تحتاج تجهيزًا مستقلًا، وليست مولدة من API |
 
-مراجع الربط: [البحث](../../backend/SEARCH_OPERATIONS.md)،
-[المنتجات](../../backend/PRODUCT_OPERATIONS.md)،
-[المتاجر والفروع](../../backend/MERCHANT_OPERATIONS.md)،
-[المرجعيات](../../backend/REFERENCE_DATA_OPERATIONS.md).
+مراجع الربط: [البحث](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/SEARCH_OPERATIONS.md)،
+[المنتجات](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/PRODUCT_OPERATIONS.md)،
+[المتاجر والفروع](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/MERCHANT_OPERATIONS.md)،
+[المرجعيات](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/REFERENCE_DATA_OPERATIONS.md).
 
 البحث مفتوح للزائر. اختيار الموقع الدقيق يحتاج إذن المتصفح ويستخدم 1000 متر
 دون توسيع تلقائي. الاختيار اليدوي لا يعرض مسافة أو زمن وصول ولا يتيح ترتيب
@@ -72,8 +72,8 @@ PrimeNG توفر عناصر النماذج والجداول والنوافذ و�
 | مفضلة العميل | `/account/favorites` | قائمتان للمنتجات والمتاجر؛ Favorites؛ الهدف غير المؤهل يظهر placeholder خاصًا |
 | تقديم بلاغ | نافذة من المنتج أو نقطة الاستلام | السبب والملاحظة وصورة اختيارية ثم إيصال؛ Reports؛ العميل المؤكد فقط |
 
-مراجع الربط: [الهوية](../../backend/IDENTITY_OPERATIONS.md) و
-[المفضلة والبلاغات](../../backend/P07_OPERATIONS.md).
+مراجع الربط: [الهوية](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/IDENTITY_OPERATIONS.md) و
+[المفضلة والبلاغات](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/P07_OPERATIONS.md).
 الزائر يُوجّه للدخول عند الحفظ أو البلاغ، مع العودة للمكان المناسب بعده.
 رفض النوع أو حالة الحساب يعرض رسالة مناسبة؛ إخفاء الزر ليس بديلًا عن صلاحيات API.
 لا توجد قائمة «بلاغاتي» عامة في العقود الحالية؛ يُعرض إيصال تقديم البلاغ فقط.
@@ -92,9 +92,9 @@ PrimeNG توفر عناصر النماذج والجداول والنوافذ و�
 | أسعار وتوافر الفروع | داخل محرر المنتج | ربط المنتج بالفروع وإدخال السعر والتوافر المستقلين ثم النشر؛ Catalog |
 | سلة المحذوفات | `/merchant/products/trash` | الاسترجاع وفق مهلة Backend؛ Catalog |
 
-مراجع الربط: [عمليات التاجر](../../backend/MERCHANT_OPERATIONS.md)،
-[المنتجات](../../backend/PRODUCT_OPERATIONS.md)،
-[الإحصائيات](../../backend/P08_OPERATIONS.md).
+مراجع الربط: [عمليات التاجر](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/MERCHANT_OPERATIONS.md)،
+[المنتجات](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/PRODUCT_OPERATIONS.md)،
+[الإحصائيات](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/P08_OPERATIONS.md).
 Pending المؤكد يستطيع تجهيز البيانات؛ النشر والظهور العام تحكمهما أهلية Backend.
 إشعارات البلاغات الحالية بريدية؛ لا API لصندوق إشعارات داخل الموقع ضمن التسليم الحالي.
 
@@ -114,12 +114,12 @@ Pending المؤكد يستطيع تجهيز البيانات؛ النشر وا�
 | متابعة Outbox | `/admin/operations/outbox` | الحالة وإعادة محاولة الرسائل المؤهلة فقط، مع سبب ونسخة حديثة؛ Identity Admin Operations |
 | سجل التعديلات | تبويب داخل تفاصيل المورد | سجلات التاجر والمتجر والفرع والمنتج المتاحة؛ لا تفترض API لقائمة Audit عامة |
 
-مراجع الربط: [التاجر](../../backend/MERCHANT_OPERATIONS.md)،
-[المنتجات](../../backend/PRODUCT_OPERATIONS.md)،
-[المراجع](../../backend/REFERENCE_DATA_OPERATIONS.md)،
-[البحث](../../backend/SEARCH_OPERATIONS.md)،
-[البلاغات](../../backend/P07_OPERATIONS.md)،
-[التشغيل والإحصائيات](../../backend/P08_OPERATIONS.md).
+مراجع الربط: [التاجر](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/MERCHANT_OPERATIONS.md)،
+[المنتجات](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/PRODUCT_OPERATIONS.md)،
+[المراجع](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/REFERENCE_DATA_OPERATIONS.md)،
+[البحث](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/SEARCH_OPERATIONS.md)،
+[البلاغات](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/P07_OPERATIONS.md)،
+[التشغيل والإحصائيات](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/backend/P08_OPERATIONS.md).
 تفصيل كل إجراء وزر يتبع endpoint وسياسة موجودين، وأي نقص في API يسجل قبل اعتماد الشاشة.
 
 ## متطلبات مشتركة للربط والتجربة

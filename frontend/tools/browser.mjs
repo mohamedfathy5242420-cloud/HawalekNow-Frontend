@@ -1,9 +1,9 @@
 import { firefox } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-export const root = fileURLToPath(new URL('../../tmp/p10/', import.meta.url));
+if (!process.env.P10_ROOT) throw new Error('Run . ./frontend/tools/activate.ps1 first.');
+export const root = resolve(process.env.P10_ROOT);
 export const state = join(root, 'private');
 export const site = 'https://127.0.0.1:4443';
 export function prepareBrowser() {

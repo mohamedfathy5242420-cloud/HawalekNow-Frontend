@@ -16,7 +16,7 @@ UserJourneyStatus: Passed
 
 البداية تتطلب P10 معتمدة ومغلقة وتسليمها Ready وإذن هذه المرحلة. تنفيذ الخطوات داخل المرحلة بالتتابع بعد نجاح V1–V3
 المطلوبة، وتجربتك تُجمع في نهاية المرحلة وفق [قواعد الخطة](../ROADMAP.md).
-خطة الخطوة تُكتب بالتفصيل عند بدئها من [القالب الأصلي](../../templates/STEP_TEMPLATE.md)؛
+خطة الخطوة تُكتب بالتفصيل عند بدئها من [القالب الأصلي](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/planning/templates/STEP_TEMPLATE.md)؛
 هذه جداول تخطيط وليست سجلات تنفيذ أو دليل Passed.
 
 ## الخطوات والمخرجات
@@ -99,6 +99,6 @@ npm --prefix frontend run e2e -- --grep @p11
 
 ## مراجع Backend
 
-- [IDENTITY_OPERATIONS.md](../../../backend/IDENTITY_OPERATIONS.md)
-- [API_EXPLORATION.md](../../../backend/API_EXPLORATION.md)
-- [P09_OPERATIONS.md](../../../backend/P09_OPERATIONS.md)
+- [IDENTITY_OPERATIONS.md](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/IDENTITY_OPERATIONS.md)
+- [API_EXPLORATION.md](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/API_EXPLORATION.md)
+- [P09_OPERATIONS.md](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/P09_OPERATIONS.md)

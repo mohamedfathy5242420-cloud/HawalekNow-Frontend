@@ -10,7 +10,10 @@
 قد تظهر النافذة باسم Nightly وتحتاج لحظات في أول تشغيل. انتظر ظهور «حوالك ناو».
 لإعادة فتح النافذة أغلق Firefox الخاص بالمشروع أولًا إن كان الملف الشخصي مستخدمًا.
 
-للتحكم من PowerShell على هذا الجهاز، من D:\HwalekNow، استخدم المفسر المتاح محليًا:
+يحتاج التشغيل فولدر الباك [HawalekNow](https://github.com/mohamedfathy5242420-cloud/HawalekNow) بجانب فولدر هذا الريبو، أو مساره في `HAWALEKNOW_BACKEND`.
+كل مسار `tmp` في هذا الدليل يقع داخل فولدر الباك.
+
+للتحكم من PowerShell على هذا الجهاز، من جذر هذا الريبو، استخدم المفسر المتاح محليًا:
 
 ```powershell
 $ps7 = "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe"
@@ -45,7 +48,7 @@ $ps7 = "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/po
 المسارات الاحتياطية الموجودة على هذا الجهاز داخل tmp. سكربت
 [activate](tools/activate.ps1) يعدّل بيئة الجلسة فقط. على جهاز جديد وفّر النسخ نفسها
 في PATH للجلسة أو فك حزمة SDK الرسمية المعزولة في tmp/security-dotnet10/sdk-10.0.405.
-على Windows x64 يمكن تجهيز Node المعزولة من الجذر كالتالي:
+على Windows x64 يمكن تجهيز Node المعزولة من جذر ريبو الباك كالتالي:
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -57,7 +60,7 @@ if ((Get-FileHash "tmp/p10/$zip").Hash -ne '97cde0e6f2bfc44422cdb37ea507ca06f257
 tar -xf "tmp/p10/$zip" -C tmp/p10
 ```
 
-التجهيز المشترك في PowerShell 7 من جذر المستودع على الفرع المراجع:
+التجهيز المشترك في PowerShell 7 من جذر هذا الريبو. يضبط activate المتغير `$repo` على فولدر الباك:
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -65,11 +68,13 @@ $PSNativeCommandUseErrorActionPreference = $true
 . ./frontend/tools/activate.ps1
 node --version
 npm --version
-dotnet --version
 docker info --format '{{.OSType}}'
+Push-Location $repo
+dotnet --version
 dotnet tool restore
 dotnet restore backend/HawalekNow.slnx --locked-mode
 dotnet build backend/HawalekNow.slnx -c Release --no-restore --disable-build-servers -m:1
+Pop-Location
 npm --prefix frontend ci
 & ./frontend/node_modules/.bin/playwright install firefox
 npm --prefix frontend run build
@@ -78,7 +83,7 @@ npm --prefix frontend run build
 ```
 
 على Linux يلزم توفر مكتبات Firefox النظامية في المضيف. CI تجهزها في runner مؤقتة.
-أول تشغيل قد يستغرق دقائق لبناء [صورة SQL](../docker/sql/Dockerfile) وتنفيذ 33 ترحيلًا
+أول تشغيل قد يستغرق دقائق لبناء [صورة SQL](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/main/docker/sql/Dockerfile) وتنفيذ 33 ترحيلًا
 وزرع مراجع D019 في قاعدة **جديدة**. لا تمرر اتصالًا أو مفاتيح خاصة بك.
 الخادم المحلي يشغّل ناتج البناء ولا يراقب التعديل. بعد تغيير الكود
 استخدم web-stop ثم build ثم web-start. تحقق من الفرع بـ git rev-parse HEAD.
@@ -92,7 +97,7 @@ npm --prefix frontend run build
 بدء API. لا ترسل محتوياتهما أو رموز البريد. الملف الأول لا يعيد ضبط كلمات المرور
 بعد تغييرها. استخدم حسابًا جديدًا منفصلًا للتغيير والحذف.
 
-تستخدم المعاينة بناء Release من Backend فرع P11. بعد بناء الباك والواجهة، أعد
+تستخدم المعاينة بناء Release الموجود في فولدر الباك. بعد بناء الباك والواجهة، أعد
 تشغيل عمليتي المعاينة عبر `api-stop` و`web-stop` ثم `start` لتحميل قاعدة كلمة المرور الجديدة.
 
 افتح [الحساب](https://127.0.0.1:4443/ar/account) أو [الإدارة](https://127.0.0.1:4443/ar/admin/login)
@@ -103,7 +108,7 @@ npm --prefix frontend run build
 
 - تحت tmp/p10/private يوجد معرّف عشوائي للملكية وإعداد خاص ومفاتيح دائمة وملفات TLS وسجلات محلية وبروفايل المتصفح. لا ترفعه ولا ترسل لقطات له. الاحتفاظ بالحاويات والملفات معًا ضروري.
 - أسماء الحاويتين hn-p10-sql وhn-p10-mail والـvolume hn-p10-data ملحقة بنفس المعرف. قاعدة HN_P11 منفصلة عن HN_P10 وتحمل معرف الملكية. المنافذ على loopback فقط. اتصال SQL المحلي مشفر بشهادة SQL الذاتية وفق إعداد اختبارات المستودع. HTTPS إلى Kestrel على 5743 وإلى الويب على 4443 يتحقق من CA الخاصة. لا تغيير في Windows Root.
-- Firefox داخل tmp/p10/browsers يثق بـCA التجربة فقط كإضافة إلى جذوره العادية. المفتاح الموقِّع مؤقت. شهادة الموقع صالحة 90 يومًا. عند انتهاء المدة، أغلق Firefox وأوقف التجربة، ثم في PowerShell 7 شغّل `& ./frontend/tools/certificate.ps1 (Resolve-Path ./tmp/p10/private).Path` وأعد start وopen. لا تستبدل ملفات الهوية أو SQL.
+- Firefox داخل tmp/p10/browsers يثق بـCA التجربة فقط كإضافة إلى جذوره العادية. المفتاح الموقِّع مؤقت. شهادة الموقع صالحة 90 يومًا. عند انتهاء المدة، أغلق Firefox وأوقف التجربة، ثم في PowerShell 7 شغّل `. ./frontend/tools/activate.ps1` ثم `& ./frontend/tools/certificate.ps1 "$env:P10_ROOT/private"` وأعد start وopen. لا تستبدل ملفات الهوية أو SQL.
 - الـAPI في Development. Background مفعّل لقاعدة P11 مع Hangfire وOutbox. البريد يذهب إلى Mailpit على الجهاز فقط. كل من يستطيع فتح منفذه محليًا يمكنه قراءة الرسائل. استخدم بيانات وهمية. يثبت status الجاهزية، وتثبت رحلة التسجيل تسليم البريد.
 
 ## إذا حصل عطل

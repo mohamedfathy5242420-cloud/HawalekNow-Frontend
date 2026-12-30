@@ -24,3 +24,4 @@ ProductionReady: NotGranted
 [مراجعة P11](phase-11/PHASE_REVIEW.md) و[تقرير التحقق](phase-11/DELIVERY_REPORT.md) و[تجربة الحسابات](phase-11/MANUAL_REVIEW.md) و[تسليم P12](phase-11/handoffs/P11-to-P12.md).
 نجحت [بوابة P10](phase-10/MERGE_RECEIPT.md) بعد تجربة المستخدم واعتماده. جلسة شرح P10 الكاملة غير مؤكدة.
 الإذن المؤرخ 21 ديسمبر 2026 يشمل التنفيذ حتى مسودة P11 فقط. اعتمد المستخدم P11 وطلب [إقفالها](phase-11/CLOSURE.md) في 30 ديسمبر 2026. تنفيذ P12 يحتاج إذنًا مستقلًا. تخص الموافقة على نصوص الشروط والخصوصية التجربة المحلية وحدها.
+نُقلت الواجهة وخططها إلى هذا الريبو المستقل بعد دمج P11 بطلب المستخدم في 30 ديسمبر 2026. أرقام PR والـcommits السابقة تخص ريبو [HawalekNow](https://github.com/mohamedfathy5242420-cloud/HawalekNow).

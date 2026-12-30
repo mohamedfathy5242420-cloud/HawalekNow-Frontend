@@ -16,7 +16,7 @@ function Start-P10Resources {
         if ($existing) { throw 'Existing SQL volume without its original container. Inspect before restoring.' }
         $image = 'hawaleknow/sql-fts:17.0.5015.4-s06'
         if (!(docker image ls --quiet $image)) {
-            docker build --platform linux/amd64 --tag $image docker/sql
+            docker build --platform linux/amd64 --tag $image "$repo/docker/sql"
         }
         docker volume create --label "hn.p10=$owner" $volume | Out-Null
         $env:MSSQL_SA_PASSWORD = $config.password
@@ -79,10 +79,14 @@ function Start-P10Api {
     $env:DOTNET_gcServer = '0'
     $env:Email__SmtpHost = '127.0.0.1'
     $env:Email__SmtpPort = Get-P10Port $mail 1025
-    $api = 'backend/src/HawalekNow.Api/bin/Release/net10.0/HawalekNow.Api.dll'
+    $api = "$repo/backend/src/HawalekNow.Api/bin/Release/net10.0/HawalekNow.Api.dll"
     if (!(Test-Path "$state/seeded-p11")) {
-        dotnet tool run dotnet-ef database update --project backend/src/HawalekNow.Infrastructure --configuration Release --no-build *> "$state/migrate.log"
-        dotnet $api --seed-reference-data
+        # The tool manifest and the pinned SDK are resolved from the backend folder.
+        Push-Location $repo
+        try {
+            dotnet tool run dotnet-ef database update --project backend/src/HawalekNow.Infrastructure --configuration Release --no-build *> "$state/migrate.log"
+            dotnet $api --seed-reference-data
+        } finally { Pop-Location }
         Set-Content "$state/seeded-p11" $owner
     }
     # Store only generated development credentials inside the owner-only state directory.
@@ -97,10 +101,12 @@ function Start-P10Api {
         $env:Identity__AdminSeed__Username = $admin.username
         $env:Identity__AdminSeed__Email = $admin.email
         $env:Identity__AdminSeed__Password = $admin.password
+        Push-Location $repo
         try {
             dotnet $api --seed-admin *> "$state/admin-bootstrap.log"
             Set-Content "$state/admin-p11" $owner
         } finally {
+            Pop-Location
             Remove-Item Env:Identity__AdminSeed__Username,Env:Identity__AdminSeed__Email,Env:Identity__AdminSeed__Password
         }
     }

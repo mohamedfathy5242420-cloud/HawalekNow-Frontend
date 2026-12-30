@@ -113,23 +113,23 @@ frontend/
   المستدعي يضيفها، ويضبط correlation وcredentials ويرفض redirects. المتصفح
   بيكلم نفس الأصل، والـproxy بيمرر القراءة لخادم HTTPS ثابت من غير Cookies للقراءات العامة.
   طلبات SSR بتروح للـAPI مباشرة من قائمة مسموحة بدون credentials.
-- [Program](../../../backend/src/HawalekNow.Api/Program.cs) بيسجل الخدمات والـmiddleware.
-  [LocationOptionsController.Areas](../../../backend/src/HawalekNow.Api/Modules/Locations/LocationControllers.cs)
-  بيستقبل المعرفين ويمرر [LocationOptionsQuery](../../../backend/src/HawalekNow.Application/Modules/Locations/Features/Locations/LocationOptions/LocationOptionsQuery.cs)
-  من خلال ISender في MediatR. [LocationOptionsHandler](../../../backend/src/HawalekNow.Application/Modules/Locations/Features/Locations/LocationOptions/LocationOptionsHandler.cs)
-  بيمررهم لـ[ILocationQueries](../../../backend/src/HawalekNow.Application/Modules/Locations/Abstractions/ILocationQueries.cs).
-- [CachedLocationQueries](../../../backend/src/HawalekNow.Infrastructure/Modules/Locations/CachedLocationQueries.cs)
-  بيكوّن مفتاح فيه النوع واللغة والأبوين والصفحة والحجم. لو [الذاكرة](../../../backend/src/HawalekNow.Infrastructure/Shared/Caching/ReferenceOptionsCache.cs)
-  فيها نتيجة صالحة، الطلب يقدر يرجع من غير SQL جديدة. لو مفيش، [LocationQueries.OptionsAsync](../../../backend/src/HawalekNow.Infrastructure/Modules/Locations/LocationQueries.cs)
-  بيتحقق من المدخلات وبيفتح **معاملة قراءة**. [LocationStateLock](../../../backend/src/HawalekNow.Infrastructure/Modules/Locations/LocationStateLock.cs)
+- [Program](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Api/Program.cs) بيسجل الخدمات والـmiddleware.
+  [LocationOptionsController.Areas](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Api/Modules/Locations/LocationControllers.cs)
+  بيستقبل المعرفين ويمرر [LocationOptionsQuery](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Application/Modules/Locations/Features/Locations/LocationOptions/LocationOptionsQuery.cs)
+  من خلال ISender في MediatR. [LocationOptionsHandler](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Application/Modules/Locations/Features/Locations/LocationOptions/LocationOptionsHandler.cs)
+  بيمررهم لـ[ILocationQueries](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Application/Modules/Locations/Abstractions/ILocationQueries.cs).
+- [CachedLocationQueries](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Infrastructure/Modules/Locations/CachedLocationQueries.cs)
+  بيكوّن مفتاح فيه النوع واللغة والأبوين والصفحة والحجم. لو [الذاكرة](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Infrastructure/Shared/Caching/ReferenceOptionsCache.cs)
+  فيها نتيجة صالحة، الطلب يقدر يرجع من غير SQL جديدة. لو مفيش، [LocationQueries.OptionsAsync](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Infrastructure/Modules/Locations/LocationQueries.cs)
+  بيتحقق من المدخلات وبيفتح **معاملة قراءة**. [LocationStateLock](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Infrastructure/Modules/Locations/LocationStateLock.cs)
   بياخد Shared application lock مالكه المعاملة، عشان فحص الأب وقراءة أولاده يشوفوا
   شجرة متسقة. بيتأكد إن المحافظة نشطة والمدينة نشطة وتابعة لها. لو الأب مش متاح
   بيرجع صفحة فاضية وتنتهي المعاملة عند التخلص منها. القراءة العادية AsNoTracking
   بتفلتر Areas بالمدينة والتفعيل، وترتب بالمعرف، وتاخد عنصر زيادة لمعرفة hasMore،
   وتختار NameAr أو NameEn، ثم CommitAsync. الـResult بيتحوّل لصفحة JSON فيها
   items وpage وpageSize وhasMore. الـSignal بتغيّر خيارات القائمة.
-- الأنشطة مسار مختلف عبر [ListActivitiesHandler](../../../backend/src/HawalekNow.Application/Modules/Catalog/Features/ReferenceData/ListActivities/ListActivitiesHandler.cs).
-  [ActivitiesAsync](../../../backend/src/HawalekNow.Infrastructure/Modules/Catalog/CatalogQueries.cs)
+- الأنشطة مسار مختلف عبر [ListActivitiesHandler](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Application/Modules/Catalog/Features/ReferenceData/ListActivities/ListActivitiesHandler.cs).
+  [ActivitiesAsync](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Infrastructure/Modules/Catalog/CatalogQueries.cs)
   بتقرأ الأنشطة النشطة من غير فتح معاملة صريحة في الدالة دي.
 
 ### لو الاتصال فشل، وإيه اللي بيتكتب؟
@@ -139,13 +139,13 @@ ApiFailure بيختار رسالة محلية، ويتجاهل النص التش
 401 و403 و409 و429 ليهم رسائل مختلفة. Retry-After بيحدد وقت الانتظار. إعادة
 المحاولة بتبدأ قراءة بس. مفيش RowVersion أو تعديل تجاري أو refresh في الرحلة.
 
-التجهيز الأول بس بيشغّل [ReferenceDataSeeder](../../../backend/src/HawalekNow.Infrastructure/Modules/Locations/ReferenceDataSeeder.cs)
+التجهيز الأول بس بيشغّل [ReferenceDataSeeder](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Infrastructure/Modules/Locations/ReferenceDataSeeder.cs)
 في قاعدة P10 بعد الـmigrations. الاستيراد جوه معاملة واحدة بتقفل Catalog ثم Locations
 وبتعمل Commit بعد حفظ المراجع، وبعده إبطال الذاكرة. اختيارك في المتصفح ما بيعملش
 Domain Event أو Audit كتابة أو Outbox أو Job أو Email أو تتبع Analytics.
 Background مقفول في المشغل ده. SQL/FTS وMailpit موجودين للتجربة. مفيش بحث أو إرسال بريد هنا.
 
-أساس التعديل بيطلب GET [csrf](../../../backend/src/HawalekNow.Api/Modules/Identity/CsrfController.cs)
+أساس التعديل بيطلب GET [csrf](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Api/Modules/Identity/CsrfController.cs)
 قبل كل mutation، ويتأكد من headerName ويرسل requestToken في X-CSRF-TOKEN لنفس الطلب.
 الـCookie نفسها HttpOnly وSecure وSameSite Strict. مفيش Bearer أو حفظ token أو إعادة
 إرسال عمياء. الوكيل الحالي بيعرض القراءات الخمس فقط. اختبار التعديل معزول. الدخول

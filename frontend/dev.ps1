@@ -9,7 +9,6 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 . "$PSScriptRoot/tools/activate.ps1"
 . "$PSScriptRoot/tools/services.ps1"
-Set-Location $repo
 $state = "$repo/tmp/p10/private"
 $env:P10_STATE = $state
 $original = [Environment]::GetEnvironmentVariables()
@@ -65,6 +64,7 @@ function Start-P10Process([string]$Name, [string]$Executable, [string[]]$Argumen
         FilePath = (Get-Command $Executable -CommandType Application | Select-Object -First 1).Source
         ArgumentList = $Arguments
         PassThru = $true
+        WorkingDirectory = $repo
         RedirectStandardError = "$state/$Name.err.log"
         RedirectStandardOutput = "$state/$Name.log"
     }
@@ -85,7 +85,7 @@ function Stop-P10Process([string]$Name) {
 }
 
 function Wait-P10Url([string]$Url) {
-    node frontend/tools/probe.mjs $Url
+    node "$web/tools/probe.mjs" $Url
 }
 
 if (!(Test-Path $state)) {
@@ -100,14 +100,14 @@ $mail = "hn-p10-mail-$owner"
 $volume = "hn-p10-data-$owner"
 $site = 'https://127.0.0.1:4443/ar'
 
-if ($Action -in 'open','second') { node frontend/tools/open.mjs $Action; return }
+if ($Action -in 'open','second') { node "$web/tools/open.mjs" $Action; return }
 if ($Action -eq 'accounts') {
     if (!(Get-P10Process api) -or !(Get-P10Process web) -or (Get-P10Container $mail) -ne 'running') {
         throw 'Use dev.ps1 start before preparing review accounts.'
     }
     $url = "http://127.0.0.1:$(Get-P10Port $mail 8025)"
     Set-Content "$state/mailpit-url" $url
-    Push-Location "$repo/frontend"
+    Push-Location $web
     try { node tools/prepare-accounts.mjs } finally { Pop-Location }
     return
 }
@@ -132,7 +132,7 @@ if ($Action -in 'start','api-start') {
 }
 if ($Action -in 'start','web-start' -and !(Get-P10Process web)) {
     $env:NODE_EXTRA_CA_CERTS = "$state/ca.pem"
-    Start-P10Process web node @('frontend/dist/web/server/server.mjs')
+    Start-P10Process web node @("$web/dist/web/server/server.mjs")
     Wait-P10Url $site
 }
 if ($Action -in 'start','status') {

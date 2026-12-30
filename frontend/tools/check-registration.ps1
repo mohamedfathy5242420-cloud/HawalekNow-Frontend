@@ -4,7 +4,7 @@ $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
 if ($Mailbox -cnotmatch '^p11[a-f0-9]{32}@example\.test$') { throw 'Unexpected test mailbox' }
 . "$PSScriptRoot/services.ps1"
-$config=Get-Content "$PSScriptRoot/../../tmp/p10/private/config.json" -Raw | ConvertFrom-Json
+$config=Get-Content "$env:P10_ROOT/private/config.json" -Raw | ConvertFrom-Json
 $owner=$config.owner
 if($owner -cnotmatch '^[a-f0-9]{32}$'){throw 'Invalid marker'}
 $sql="hn-p10-sql-$owner"

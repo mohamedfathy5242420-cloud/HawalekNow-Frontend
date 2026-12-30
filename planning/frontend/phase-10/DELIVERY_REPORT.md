@@ -48,7 +48,7 @@ SQL Server 17.0.5015.4 مع FTS وMailpit. أذن المستخدم ببدء Dock
 
 بعد ملاحظة المستخدم على قائمة المطرية، عُدّل عرض أسماء المواقع العربية في
 2606e23f3256e389d33d934eb24c7e1fb9be3ef8. في 21 ديسمبر 2026 على Windows،
-قورنت 6108 تسميات من [المصدر المحلي](../../../backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/SOURCE.md).
+قورنت 6108 تسميات من [المصدر المحلي](https://github.com/mohamedfathy5242420-cloud/HawalekNow/blob/4fefd7392f87bab0831e461bd4ff59e45c727218/backend/src/HawalekNow.Infrastructure/Modules/Locations/SeedData/SOURCE.md).
 تغيّر عرض 2705 تسميات بمسافات فقط مع ثبات الحروف. ده فحص لاتساق الحروف، ومش تصديق
 جغرافي لكل اسم. لم تتغير بيانات المصدر. نجح البناء والتنسيق وLint وفحص الترجمة،
 و37 اختبارًا للواجهة و14 حالة متصفح محلية حتى 10:23 بتوقيت القاهرة.
