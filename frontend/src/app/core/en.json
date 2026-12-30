@@ -141,5 +141,9 @@
   "Available": "Available",
   "Limited": "Limited stock",
   "Unavailable": "Unavailable",
-  "updated": "Last updated"
+  "updated": "Last updated",
+  "pages": "Result pages",
+  "previousPage": "Previous",
+  "nextPage": "Next",
+  "pageNumber": "Page"
 }

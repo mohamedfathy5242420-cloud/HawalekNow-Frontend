@@ -33,6 +33,7 @@ export class SearchApi {
           !data.items.every(
             (item) =>
               typeof item.listingId === 'string' &&
+              typeof item.imageId === 'string' &&
               typeof item.name === 'string' &&
               Number.isFinite(item.price) &&
               availabilities.includes(item.availability),

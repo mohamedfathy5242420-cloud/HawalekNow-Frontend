@@ -1,7 +1,7 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { distinctUntilChanged, map, Subject, switchMap } from 'rxjs';
+import { distinctUntilChanged, map, Subject, switchMap, tap } from 'rxjs';
 import { Locale } from '../../core/locale';
 import { Place, Preferences, samePlace } from '../../core/preferences';
 import {
@@ -36,6 +36,8 @@ export class Search {
   readonly valid = signal(true);
   readonly categoryName = signal('');
   readonly products = new OptionList<ProductSearchResult>();
+  readonly hasMore = signal(false);
+  private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
   private readonly api = inject(SearchApi);
   private readonly router = inject(Router);
   private readonly places = inject(PlaceState);
@@ -75,11 +77,17 @@ export class Search {
   load() {
     const state = this.state();
     this.valid.set(validSearchText(state.text));
+    this.hasMore.set(false);
     if (!state.place.area || !this.valid()) {
       this.products.clear();
       return;
     }
-    this.products.load(this.api.products(state, state.place.area).pipe(map((page) => page.items)));
+    this.products.load(
+      this.api.products(state, state.place.area).pipe(
+        tap((page) => this.hasMore.set(page.hasMore)),
+        map((page) => page.items),
+      ),
+    );
   }
 
   searchFor(text: string) {
@@ -93,6 +101,14 @@ export class Search {
 
   removeCategory() {
     this.go({ ...this.state(), category: [], page: 1 });
+  }
+
+  // The new page starts at its first result, for the eyes and for screen readers.
+  turn(page: number) {
+    this.go({ ...this.state(), page });
+    const heading = this.heading().nativeElement;
+    heading.scrollIntoView();
+    heading.focus({ preventScroll: true });
   }
 
   private go(state: SearchState, replaceUrl = false) {

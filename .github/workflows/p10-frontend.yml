@@ -75,6 +75,11 @@ jobs:
             & ./frontend/dev.ps1 api-stop
             & ./frontend/dev.ps1 api-start
             npm --prefix frontend run e2e
+            # The tests above count the small sample. The large one comes after them.
+            & ./frontend/dev.ps1 api-stop
+            & ./frontend/dev.ps1 api-start
+            & ./frontend/dev.ps1 market
+            & ./frontend/dev.ps1 market
           } finally {
             & ./frontend/dev.ps1 stop
           }

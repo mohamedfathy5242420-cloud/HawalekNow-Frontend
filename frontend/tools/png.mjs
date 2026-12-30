@@ -24,6 +24,11 @@ export function samplePicture([red, green, blue], size = 640) {
       });
     }
   }
+  return encode(pixels, size);
+}
+
+// Rows of RGB pixels, each row after one filter byte.
+export function encode(pixels, size) {
   const header = Buffer.alloc(13);
   header.writeUInt32BE(size, 0);
   header.writeUInt32BE(size, 4);

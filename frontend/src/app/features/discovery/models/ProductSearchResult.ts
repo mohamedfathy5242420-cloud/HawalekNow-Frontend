@@ -7,6 +7,7 @@ export interface ProductSearchResult {
   listingId: string;
   storeId: string;
   branchId: string;
+  imageId: string;
   name: string;
   storeName: string;
   branchName: string;

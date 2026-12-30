@@ -141,5 +141,9 @@
   "Available": "متوفر",
   "Limited": "كمية محدودة",
   "Unavailable": "غير متوفر",
-  "updated": "آخر تحديث"
+  "updated": "آخر تحديث",
+  "pages": "صفحات النتائج",
+  "previousPage": "السابق",
+  "nextPage": "التالي",
+  "pageNumber": "صفحة"
 }

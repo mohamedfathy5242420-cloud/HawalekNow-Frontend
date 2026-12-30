@@ -1,7 +1,7 @@
 #requires -Version 7.4
 param(
     [Parameter(Position=0)]
-    [ValidateSet('start','status','stop','api-start','api-stop','web-start','web-stop','open','second','accounts','catalog')]
+    [ValidateSet('start','status','stop','api-start','api-stop','web-start','web-stop','open','second','accounts','catalog','market')]
     [string]$Action = 'status'
 )
 
@@ -101,7 +101,7 @@ $volume = "hn-p10-data-$owner"
 $site = 'https://127.0.0.1:4443/ar'
 
 if ($Action -in 'open','second') { node "$web/tools/open.mjs" $Action; return }
-if ($Action -in 'accounts','catalog') {
+if ($Action -in 'accounts','catalog','market') {
     if (!(Get-P10Process api) -or !(Get-P10Process web) -or (Get-P10Container $mail) -ne 'running') {
         throw 'Use dev.ps1 start before preparing sample data.'
     }

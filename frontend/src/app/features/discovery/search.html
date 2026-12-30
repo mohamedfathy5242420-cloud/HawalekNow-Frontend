@@ -17,7 +17,7 @@
     </div>
   </section>
   <section aria-labelledby="products">
-    <h2 id="products">{{ t.productsFound }}</h2>
+    <h2 id="products" #heading tabindex="-1">{{ t.productsFound }}</h2>
     @if (!state().place.area) {
       <p class="hint" role="status">{{ t.needArea }}</p>
     } @else if (valid()) {
@@ -27,6 +27,17 @@
           <li><app-product-card [product]="item" /></li>
         }
       </ul>
+      @if (!products.loading() && !products.error() && (state().page > 1 || hasMore())) {
+        <nav [attr.aria-label]="t.pages">
+          <button type="button" [disabled]="state().page === 1" (click)="turn(state().page - 1)">
+            {{ t.previousPage }}
+          </button>
+          <span>{{ t.pageNumber }} {{ state().page }}</span>
+          <button type="button" [disabled]="!hasMore()" (click)="turn(state().page + 1)">
+            {{ t.nextPage }}
+          </button>
+        </nav>
+      }
     }
   </section>
 </div>

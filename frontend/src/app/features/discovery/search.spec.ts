@@ -21,6 +21,7 @@ const item = (name: string, price = 250) => ({
   listingId: name + price,
   storeId: id(6),
   branchId: id(7),
+  imageId: id(9),
   name,
   storeName: 'متجر',
   branchName: 'فرع',
@@ -86,6 +87,35 @@ it('keeps the words and category and returns to page one when the area changes',
     category: `${id(8)},${id(9)}`,
     sort: 'PriceAscending',
   });
+});
+it('turns the pages and keeps the search', async () => {
+  const scroll = vi.fn();
+  HTMLElement.prototype.scrollIntoView = scroll;
+  products.mockReturnValueOnce(of({ ...page(item('الأول')), hasMore: true }));
+  const { harness, text } = await open(`q=تيشرت&${place}&sort=PriceAscending`);
+  const buttons = () =>
+    [...harness.routeNativeElement!.querySelectorAll('nav button')] as HTMLButtonElement[];
+  expect(buttons().map((button) => button.disabled)).toEqual([true, false]);
+  buttons()[1]!.click();
+  await harness.fixture.whenStable();
+  expect(products.mock.lastCall?.[0]).toMatchObject({
+    text: 'تيشرت',
+    sort: 'PriceAscending',
+    page: 2,
+  });
+  expect(scroll).toHaveBeenCalledOnce();
+  expect(text()).toContain('صفحة 2');
+  expect(buttons().map((button) => button.disabled)).toEqual([false, true]);
+});
+it('shows the picture of each product and hides a missing one', async () => {
+  const { harness } = await open('q=تيشرت&' + place);
+  const picture = () => harness.routeNativeElement!.querySelector('img');
+  expect(picture()!.getAttribute('src')).toBe(
+    `/api/v1/products/${id(5)}/images/${id(9)}/thumbnail`,
+  );
+  picture()!.dispatchEvent(new Event('error'));
+  await harness.fixture.whenStable();
+  expect(picture()).toBeNull();
 });
 it('ignores a slow answer after a newer search', async () => {
   const slow = new Subject<ReturnType<typeof page>>();

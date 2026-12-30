@@ -16,6 +16,13 @@ test('@p12 search from home, compare branch prices, change area, language and hi
   await expect(cards.filter({ hasText: 'فرع شارع 9' })).toContainText('250');
   await expect(cards.filter({ hasText: 'فرع دجلة' })).toContainText('230');
   const shared = page.url();
+  await expect
+    .poll(() =>
+      cards
+        .locator('img')
+        .evaluateAll((all) => all.map((i) => (i as HTMLImageElement).naturalWidth)),
+    )
+    .toEqual([320, 320]);
 
   await choose(page, 'المنطقة', 'معادي السرايات الغربية');
   await expect(cards).toHaveCount(1);
@@ -73,7 +80,13 @@ test('@p12 browse nested categories and filter the results', async ({ page }) =>
   await page.reload();
   await expect(cards).toHaveCount(4);
   await page.getByRole('button', { name: 'إزالة التصنيف' }).click();
-  await expect.poll(() => cards.count()).toBeGreaterThan(4);
+  await expect(cards).toHaveCount(20);
+  await page.getByRole('button', { name: 'التالي' }).click();
+  await expect(page).toHaveURL(/page=2/);
+  await expect(cards).toHaveCount(3);
+  await expect(page.getByRole('button', { name: 'التالي' })).toBeDisabled();
+  await page.goBack();
+  await expect(cards).toHaveCount(20);
 });
 
 test('@p12 empty, invalid and edited searches stay clear and safe', async ({ page }) => {

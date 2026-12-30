@@ -1,6 +1,6 @@
 import { request } from 'node:https';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { apiOrigin, csrfPath, publicReads, siteOrigin } from './app/core/http/api-paths';
+import { apiOrigin, csrfPath, publicRead, siteOrigin } from './app/core/http/api-paths';
 
 const identityPosts = new Set([
   'customers/register',
@@ -28,7 +28,7 @@ function permitted(method: string, path: string) {
   if (method === 'POST') return identityPosts.has(identity);
   return (
     method === 'GET' &&
-    (publicReads.has(path) ||
+    (publicRead(path) ||
       path === csrfPath ||
       ['me', 'customer-profile', 'admin/session', 'sessions'].includes(identity) ||
       path === '/api/v1/merchants/account')
@@ -37,7 +37,7 @@ function permitted(method: string, path: string) {
 export function relay(req: IncomingMessage, res: ServerResponse, url: URL) {
   const method = req.method ?? '';
   const write = method !== 'GET';
-  const privateCall = !publicReads.has(url.pathname);
+  const privateCall = !publicRead(url.pathname);
   if (!permitted(method, url.pathname) || (privateCall && url.search)) {
     res.writeHead(404).end();
     return;

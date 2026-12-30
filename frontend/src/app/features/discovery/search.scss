@@ -47,6 +47,33 @@ h2 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
+h2:focus {
+  outline: 0;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-block: 1.8rem 1rem;
+  font-weight: 700;
+}
+nav button {
+  min-height: 44px;
+  padding: 0.5rem 1.6rem;
+  border: 1px solid var(--green);
+  border-radius: 0.85rem;
+  color: var(--green);
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+nav button:disabled {
+  border-color: var(--line);
+  color: #6d7d77;
+  cursor: default;
+}
 @media (max-width: 850px) {
   .results {
     grid-template-columns: repeat(2, minmax(0, 1fr));
