@@ -1,11 +1,15 @@
 import { defineConfig } from '@playwright/test';
 import { join } from 'node:path';
-import { state } from './tools/browser.mjs';
+
+// Playwright compiles this file and the specs to CommonJS. Importing tools/browser.mjs here
+// would load it a second way and break the ESM global setup, so read the root directly.
+const root = process.env['P10_ROOT'];
+if (!root) throw new Error('Run . ./frontend/tools/activate.ps1 first.');
 
 export default defineConfig({
   testDir: './e2e',
   // Keep any failure context under the owner-only local state. Never publish browser artifacts.
-  outputDir: join(state, 'playwright-results'),
+  outputDir: join(root, 'private/playwright-results'),
   globalSetup: './tools/setup-browser.mjs',
   workers: 1,
   timeout: 90000,

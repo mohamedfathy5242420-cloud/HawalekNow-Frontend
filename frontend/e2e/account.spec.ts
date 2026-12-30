@@ -4,7 +4,6 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { test, expect, Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
-import { state } from '../tools/browser.mjs';
 import { randomBytes, randomUUID } from 'node:crypto';
 
 async function submit(page: Page, endpoint: string, status = 204) {
@@ -199,7 +198,9 @@ test('@p11 separate accounts with the same email, actual HTTPS and SQL', async (
   await page.click('#confirm-all');
   await expect(page).toHaveURL(/auth\/login/);
   expect(await page.evaluate(async () => (await fetch('/api/v1/identity/me')).status)).toBe(401);
-  const admin = JSON.parse(readFileSync(join(state, 'p11-admin.json'), 'utf8'));
+  const admin = JSON.parse(
+    readFileSync(join(process.env['P10_ROOT']!, 'private/p11-admin.json'), 'utf8'),
+  );
   await login(page, 'Admin', admin.email, admin.password);
   await expect(page.locator('#admin')).toBeVisible();
   expect(await page.evaluate(async () => (await fetch('/api/v1/merchants/account')).status)).toBe(

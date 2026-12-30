@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { state } from '../tools/browser.mjs';
 
 interface Letter {
   ID: string;
@@ -9,7 +8,10 @@ interface Letter {
 }
 export class Mailbox {
   private seen = new Set<string>();
-  private origin = readFileSync(join(state, 'mailpit-url'), 'utf8').trim();
+  private origin = readFileSync(
+    join(process.env['P10_ROOT']!, 'private/mailpit-url'),
+    'utf8',
+  ).trim();
   private readonly email: string;
   constructor(email: string) {
     this.email = email;
