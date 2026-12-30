@@ -1,10 +1,10 @@
 import { signal } from '@angular/core';
 import { Observable, Subscription } from 'rxjs';
-import { ApiFailure } from '../../core/http/api-failure';
-import { Option } from '../../core/option';
+import { ApiFailure } from '../core/http/api-failure';
+import { Option } from '../core/option';
 
-export class OptionList {
-  readonly items = signal<Option[]>([]);
+export class OptionList<T = Option> {
+  readonly items = signal<T[]>([]);
   readonly loading = signal(false);
   readonly error = signal<ApiFailure | null>(null);
   private current?: Subscription;
@@ -16,7 +16,8 @@ export class OptionList {
     this.loading.set(false);
   }
 
-  load(source: Observable<Option[]>, ready?: (data: Option[]) => void) {
+  // A newer request cancels the older one, so a slow answer never replaces a recent one.
+  load(source: Observable<T[]>, ready?: (data: T[]) => void) {
     if ((this.error()?.retryAt ?? 0) > Date.now()) return;
     this.clear();
     this.loading.set(true);

@@ -17,6 +17,13 @@ export class ReferenceApi {
   activities(language: Language) {
     return this.list('catalog/activities', { language });
   }
+  categories(language: Language, activityId: string, parentId?: string) {
+    return this.list('catalog/categories', {
+      language,
+      activityId,
+      ...(parentId ? { parentId } : {}),
+    });
+  }
   governorates(language: Language) {
     return this.list('locations/governorates', { language });
   }

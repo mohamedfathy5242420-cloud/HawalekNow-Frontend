@@ -2,8 +2,8 @@ import { isPlatformBrowser } from '@angular/common';
 import { Component, PLATFORM_ID, inject, input, output, computed } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { of, switchMap, timer, map, takeWhile } from 'rxjs';
-import { Locale } from '../../core/locale';
-import { Feedback } from '../../shared/feedback';
+import { Locale } from '../core/locale';
+import { Feedback } from './feedback';
 import { OptionList } from './option-list';
 
 @Component({
@@ -27,7 +27,7 @@ import { OptionList } from './option-list';
 })
 export class ListStatus {
   readonly locale = inject(Locale);
-  readonly list = input.required<OptionList>();
+  readonly list = input.required<OptionList<unknown>>();
   readonly empty = input('');
   readonly retry = output<void>();
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));

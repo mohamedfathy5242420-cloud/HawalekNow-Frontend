@@ -1,7 +1,7 @@
 #requires -Version 7.4
 param(
     [Parameter(Position=0)]
-    [ValidateSet('start','status','stop','api-start','api-stop','web-start','web-stop','open','second','accounts')]
+    [ValidateSet('start','status','stop','api-start','api-stop','web-start','web-stop','open','second','accounts','catalog','market')]
     [string]$Action = 'status'
 )
 
@@ -101,14 +101,15 @@ $volume = "hn-p10-data-$owner"
 $site = 'https://127.0.0.1:4443/ar'
 
 if ($Action -in 'open','second') { node "$web/tools/open.mjs" $Action; return }
-if ($Action -eq 'accounts') {
+if ($Action -in 'accounts','catalog','market') {
     if (!(Get-P10Process api) -or !(Get-P10Process web) -or (Get-P10Container $mail) -ne 'running') {
-        throw 'Use dev.ps1 start before preparing review accounts.'
+        throw 'Use dev.ps1 start before preparing sample data.'
     }
     $url = "http://127.0.0.1:$(Get-P10Port $mail 8025)"
     Set-Content "$state/mailpit-url" $url
     Push-Location $web
-    try { node tools/prepare-accounts.mjs } finally { Pop-Location }
+    $env:NODE_EXTRA_CA_CERTS = "$state/ca.pem"
+    try { node "tools/prepare-$Action.mjs" } finally { Pop-Location }
     return
 }
 if ($Action -in 'stop','web-stop') { Stop-P10Process web }

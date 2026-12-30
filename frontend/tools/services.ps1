@@ -43,7 +43,14 @@ function Start-P10Resources {
                 $fts = docker exec --env SQLCMDPASSWORD $sql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -l 2 -h -1 -W `
                     -Q "SET NOCOUNT ON; SELECT FULLTEXTSERVICEPROPERTY('IsFullTextInstalled')" 2>$null
                 if ($fts -contains '1') { return }
-            } catch { if ($i -eq 59) { throw 'SQL unavailable.' } }
+            } catch {
+                if ($i -eq 59) {
+                    # Show why SQL Server did not start. Its log holds no password.
+                    docker inspect --format 'SQL {{.State.Status}}, exit {{.State.ExitCode}}, out of memory {{.State.OOMKilled}}' $sql | Out-Host
+                    docker logs --tail 30 $sql 2>&1 | Out-Host
+                    throw 'SQL unavailable.'
+                }
+            }
             Start-Sleep 2
         }
         throw 'Full Text not available.'

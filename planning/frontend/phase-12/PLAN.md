@@ -1,8 +1,8 @@
 # P12 — البحث والاكتشاف وصفحات المنتج والمتجر
 
 Phase: P12
-PlanStatus: Proposed
-ExecutionStatus: NotStarted
+PlanStatus: InExecution
+ExecutionStatus: InProgress
 UserApproval: Pending
 V4: Pending
 UserJourneyStatus: Pending

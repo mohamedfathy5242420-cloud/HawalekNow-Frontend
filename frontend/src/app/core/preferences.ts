@@ -1,8 +1,12 @@
 import { Injectable } from '@angular/core';
+import { guid } from './guid';
 
 export type Place = { governorate: string | null; city: string | null; area: string | null };
 export function emptyPlace(): Place {
   return { governorate: null, city: null, area: null };
+}
+export function samePlace(a: Place, b: Place) {
+  return a.governorate === b.governorate && a.city === b.city && a.area === b.area;
 }
 @Injectable({ providedIn: 'root' })
 export class Preferences {
@@ -10,9 +14,11 @@ export class Preferences {
   read(): Place {
     try {
       const saved = JSON.parse(localStorage.getItem(this.key) ?? 'null');
-      const id = (value: unknown) =>
-        typeof value === 'string' && /^[0-9a-f-]{36}$/i.test(value) ? value : null;
-      return { governorate: id(saved?.governorate), city: id(saved?.city), area: id(saved?.area) };
+      return {
+        governorate: guid(saved?.governorate),
+        city: guid(saved?.city),
+        area: guid(saved?.area),
+      };
     } catch {
       return emptyPlace();
     }

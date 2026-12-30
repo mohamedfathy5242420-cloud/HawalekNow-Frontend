@@ -2,7 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { HttpInterceptorFn, HttpRequest, HttpResponse, HttpHeaders } from '@angular/common/http';
 import { inject, PLATFORM_ID, InjectionToken, DOCUMENT } from '@angular/core';
 import { catchError, filter, switchMap, throwError } from 'rxjs';
-import { apiOrigin, csrfPath, publicReads, siteOrigin } from './api-paths';
+import { apiOrigin, csrfPath, publicRead, siteOrigin } from './api-paths';
 import { ApiFailure } from './api-failure';
 import { CsrfResponse } from './csrf-response';
 
@@ -26,8 +26,7 @@ export const apiInterceptor: HttpInterceptorFn = (request, next) => {
     request.headers.has('Cookie')
   )
     return denied();
-  if (browser ? inject(browserOrigin) !== siteOrigin : !read || !publicReads.has(path))
-    return denied();
+  if (browser ? inject(browserOrigin) !== siteOrigin : !read || !publicRead(path)) return denied();
 
   const headers = new HttpHeaders({ 'X-Correlation-ID': crypto.randomUUID() });
   const options = {
