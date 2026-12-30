@@ -1,5 +1,4 @@
 @let t = locale.text();
-@let place = state.place();
 <div class="container">
   <section class="hero">
     <div>
@@ -11,51 +10,19 @@
     <img src="neighbourhood.svg" width="554" height="288" alt="" />
   </section>
   <section class="place" [attr.aria-label]="t.accent">
-    <div class="fields">
-      @for (level of state.levels; track level) {
-        @let list = state[level];
-        <div>
-          <app-choice
-            [field]="level"
-            [label]="t[level]"
-            [options]="list.items()"
-            [value]="place[level]"
-            [placeholder]="
-              level === 'governorate'
-                ? t.pickGovernorate
-                : level === 'city'
-                  ? t.pickCity
-                  : t.pickArea
-            "
-            (choose)="state.choose(level, $event)"
-          />
-          @if (level === 'governorate' || (level === 'city' ? place.governorate : place.city)) {
-            <app-list-status
-              [list]="list"
-              [empty]="level === 'area' ? t.noAreas : t.empty"
-              (retry)="state.reload(level)"
-            />
-          }
-        </div>
-      }
-    </div>
-    @if (place.governorate) {
-      <div class="summary">
-        <span role="status">
-          @if (place.area) {
-            <span aria-hidden="true">✓</span> {{ state.saved() ? t.saved : t.chosen }}
-          }
-        </span>
-        <button type="button" (click)="state.choose('governorate', null)">{{ t.reset }}</button>
-      </div>
-    }
+    <app-place-fields />
+    <app-search-box (submitted)="search($event)" />
   </section>
   <section class="activities" aria-labelledby="categories">
     <h2 id="categories">{{ t.activities }}</h2>
-    <app-list-status [list]="state.activities" (retry)="state.reload('activities')" />
+    <app-list-status [list]="activities.list" (retry)="activities.reload()" />
     <ul>
-      @for (item of state.activities.items(); track item.id) {
-        <li><app-activity-icon [name]="item.name" />{{ item.name }}</li>
+      @for (item of activities.list.items(); track item.id) {
+        <li>
+          <a [routerLink]="['/', locale.lang(), 'categories']" [fragment]="item.id"
+            ><app-activity-icon [name]="item.name" />{{ item.name }}</a
+          >
+        </li>
       }
     </ul>
   </section>

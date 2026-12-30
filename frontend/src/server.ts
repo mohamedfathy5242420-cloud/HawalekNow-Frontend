@@ -70,6 +70,8 @@ export const reqHandler = createNodeRequestHandler(async (req, res) => {
     const known =
       /^\/(ar|en)\//.test(path) &&
       [
+        'categories',
+        'search',
         'terms',
         'privacy',
         'auth/register/customer',

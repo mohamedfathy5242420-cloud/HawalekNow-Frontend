@@ -15,6 +15,14 @@ export const routes: Routes = [
         loadComponent: () => import('./features/home/home').then((m) => m.Home),
       },
       {
+        path: 'categories',
+        loadComponent: () => import('./features/discovery/categories').then((m) => m.Categories),
+      },
+      {
+        path: 'search',
+        loadComponent: () => import('./features/discovery/search').then((m) => m.Search),
+      },
+      {
         path: 'terms',
         loadComponent: () => import('./features/account/policy').then((m) => m.Policy),
         data: { policy: 'terms' },

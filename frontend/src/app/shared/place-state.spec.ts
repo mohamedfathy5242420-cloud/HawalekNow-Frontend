@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { of, Subject, throwError } from 'rxjs';
 import { it, expect, vi } from 'vitest';
-import { ReferenceApi } from '../../core/http/reference-api';
-import { Option } from '../../core/option';
-import { HomeState } from './home-state';
-import { Preferences, emptyPlace } from './preferences';
+import { ReferenceApi } from '../core/http/reference-api';
+import { Option } from '../core/option';
+import { Preferences, emptyPlace } from '../core/preferences';
+import { PlaceState } from './place-state';
 
 const first = { id: 'g1', name: 'Cairo' };
 const other = { id: 'g2', name: 'Giza' };
@@ -14,7 +14,6 @@ const selection = { governorate: first.id, city: city.id, area: area.id };
 
 function setup(saved = emptyPlace()) {
   const api = {
-    activities: () => of([]),
     governorates: () => of([first, other]),
     cities: vi.fn(() => of([city])),
     areas: vi.fn(() => of([area])),
@@ -22,12 +21,12 @@ function setup(saved = emptyPlace()) {
   const prefs = { read: () => saved, write: vi.fn(() => true) };
   TestBed.configureTestingModule({
     providers: [
-      HomeState,
+      PlaceState,
       { provide: ReferenceApi, useValue: api },
       { provide: Preferences, useValue: prefs },
     ],
   });
-  const state = TestBed.inject(HomeState);
+  const state = TestBed.inject(PlaceState);
   return { state, api, prefs };
 }
 it('cancels outstanding children before changing a parent', () => {
@@ -76,4 +75,15 @@ it('degrades gracefully if browser storage is blocked or contains wrong values',
   });
   expect(prefs.write(selection)).toBe(false);
   vi.restoreAllMocks();
+});
+it('shows a shared place without replacing the saved one, then saves an explicit choice', () => {
+  const { state, prefs } = setup({ governorate: other.id, city: null, area: null });
+  state.open(selection, false);
+  TestBed.tick();
+  expect(state.place()).toEqual(selection);
+  expect(state.saved()).toBe(false);
+  expect(prefs.write).not.toHaveBeenCalled();
+  expect(state.choose('governorate', other.id)).toBe(true);
+  expect(state.choose('governorate', other.id)).toBe(false);
+  expect(prefs.write).toHaveBeenCalledWith({ governorate: other.id, city: null, area: null });
 });

@@ -1,0 +1,32 @@
+@let t = locale.text();
+<div class="container">
+  <h1>{{ t.searchTitle }}</h1>
+  <section class="panel" [attr.aria-label]="t.searchAction">
+    <app-search-box [value]="state().text" (submitted)="searchFor($event)" />
+    <app-place-fields (changed)="move($event)" />
+    <div class="category">
+      @if (state().category.length) {
+        <span
+          >{{ t.chosenCategory
+          }}<strong>{{ categoryName() && ': ' + categoryName() }}</strong></span
+        >
+        <button type="button" (click)="removeCategory()">{{ t.removeCategory }}</button>
+      } @else {
+        <a [routerLink]="['/', locale.lang(), 'categories']">{{ t.browseCategories }}</a>
+      }
+    </div>
+  </section>
+  <section aria-labelledby="products">
+    <h2 id="products">{{ t.productsFound }}</h2>
+    @if (!state().place.area) {
+      <p class="hint" role="status">{{ t.needArea }}</p>
+    } @else if (valid()) {
+      <app-list-status [list]="products" [empty]="t.noProducts" (retry)="load()" />
+      <ul class="results">
+        @for (item of products.items(); track item.listingId) {
+          <li><app-product-card [product]="item" /></li>
+        }
+      </ul>
+    }
+  </section>
+</div>

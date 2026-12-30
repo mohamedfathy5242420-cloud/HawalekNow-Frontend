@@ -13,7 +13,11 @@
       <a class="entry signup" [routerLink]="['/', locale.lang(), 'auth', 'register', 'customer']">{{
         t.register
       }}</a>
-      <a class="language" [routerLink]="alternatePath()" [attr.lang]="locale.alternate()"
+      <a
+        class="language"
+        [routerLink]="alternatePath()"
+        [queryParams]="alternateQuery()"
+        [attr.lang]="locale.alternate()"
         ><svg
           width="20"
           height="20"

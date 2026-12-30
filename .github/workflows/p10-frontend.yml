@@ -69,6 +69,11 @@ jobs:
           . ./frontend/tools/activate.ps1
           try {
             & ./frontend/dev.ps1 start
+            & ./frontend/dev.ps1 catalog
+            # A second run must keep the same shops. The restart clears the registration limit.
+            & ./frontend/dev.ps1 catalog
+            & ./frontend/dev.ps1 api-stop
+            & ./frontend/dev.ps1 api-start
             npm --prefix frontend run e2e
           } finally {
             & ./frontend/dev.ps1 stop
